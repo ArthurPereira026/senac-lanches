@@ -36,14 +36,13 @@ formCadastro.addEventListener("submit", (e) => {
 
     if (senha !== confirmaSenha.value){
         return erro("As senhas não são iguais!")
-    };
-
-    const novoUsuario = {
+    }else{
+        const novoUsuario = {
         id: Date.now(),
         usuario: usuario,
         email: email,
         senha: senha,
-        criado: new Date.toISOString()
+        criadoEm: new Date().toISOString()
     }
 
     BD_USUARIOS.push(novoUsuario);
@@ -62,5 +61,9 @@ formCadastro.addEventListener("submit", (e) => {
             window.location.href = "login.html"
         }
     }, 500)
+
+    };
+
+    
 
 })
