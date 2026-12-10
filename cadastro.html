@@ -9,37 +9,38 @@
 </head>
 <body>
     <main>
-        <form action="" class="area-cadastro">
+        <form action="" id="area-cadastro">
             <div class="area-titulo">
                 <h1>Cadastro SENAC Lanches</h1>
             </div>
         
             <div class="area-usuario">
                 <label for="usuario">Usuario</label> <br>
-                <input type="text" id="usuario" placeholder="Informe seu usuario">
+                <input type="text" id="usuario" placeholder="Informe seu usuario" required autocomplete="off">
 
             </div> <br>
             
             <div class="area-email">
                 <label for="email">Email</label> <br>
-                <input type="email" id="email" placeholder="Informe seu email">
+                <input type="email" id="email" placeholder="Informe seu email" required autocomplete="off">
             </div> <br>
 
             <div class="area-senhas">
                 <div class="senha-cadastro">
                     <label for="senha">Senha</label> <br>
-                    <input type="password" id="senha" placeholder="Informe sua senha">
+                    <input type="password" id="senha" placeholder="Informe sua senha" required autocomplete="off">
             </div> <br>
                 
             <div class="area-confirma-senha">
                     <label for="confirma-senha">Confirmar Senha</label> <br>
-                    <input type="password" id="confirma-senha" placeholder="Confirme sua senha">
+                    <input type="password" id="confirma-senha" placeholder="Confirme sua senha" required autocomplete="off">
             </div> <br>
 
-            <a href="login.html">Já possui cadastro?</a>
+            <a href="login.html">Já possui cadastro?</a> <br>
 
+            <p id="aviso-cad"></p>
             <div class="area-botao">
-                <button class="botao">Acessar</button>
+                <button class="botao" type="submit">Acessar</button>
             </div>
         
         </form>

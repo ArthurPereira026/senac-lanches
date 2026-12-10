@@ -10,4 +10,4 @@ const keySessão = "usuarioLogado";
 
 function carregarUsuarios() {
     return JSON.parse(localStorage.getItem(keyBanco)) || []
-}
+};
