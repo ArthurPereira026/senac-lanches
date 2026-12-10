@@ -1,0 +1,158 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+
+    background-image: url("../img/fundo-cadastro.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Área principal */
+main {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+/* Formulário */
+#area-cadastro {
+    background-color: #ffffff;
+    padding: 40px 35px;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    border-top: 6px solid #ff8c00;
+}
+
+/* Remove os <br> de dentro do formulário (o espaçamento fica por conta do CSS) */
+#area-cadastro br {
+    display: none;
+}
+
+/* Área do título */
+.area-titulo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.area-titulo h1 {
+    color: #003b75;
+    font-size: 28px;
+}
+
+/* Campos (usuário, email, senha e confirmar senha) */
+.area-usuario,
+.area-email,
+.senha-cadastro,
+.area-confirma-senha {
+    margin-bottom: 20px;
+}
+
+#area-cadastro label {
+    display: block;
+    margin-bottom: 8px;
+    color: #003b75;
+    font-weight: bold;
+}
+
+#area-cadastro input {
+    width: 100%;
+    padding: 12px 15px;
+
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+
+    font-size: 16px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+#area-cadastro input:focus {
+    border-color: #003b75;
+    box-shadow: 0 0 5px rgba(0, 59, 117, 0.3);
+}
+
+/* Link "Já possui cadastro?" */
+#area-cadastro a {
+    display: block;
+    text-align: center;
+    color: #003b75;
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+#area-cadastro a:hover {
+    color: #ff8c00;
+    text-decoration: underline;
+}
+
+/* Mensagem de aviso (preenchida pelo JavaScript) */
+#aviso-cad {
+    text-align: center;
+    color: #d62828;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+/* Área do botão */
+.area-botao {
+    margin-top: 20px;
+}
+
+.area-botao button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #003b75;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efeito do botão */
+.area-botao button:hover {
+    background-color: #ff8c00;
+    transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    main {
+        padding: 15px;
+    }
+
+    #area-cadastro {
+        padding: 30px 20px;
+    }
+
+    .area-titulo h1 {
+        font-size: 24px;
+    }
+}

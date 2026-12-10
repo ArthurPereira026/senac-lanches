@@ -4,16 +4,22 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Corpo da página */
 body {
+    font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
+
+    background-image: url("../img/lanchonete.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
     display: flex;
     justify-content: center;
     align-items: center;
-
-    background: linear-gradient(135deg, #003b75, #001d42);
 }
 
 /* Área principal */
@@ -29,39 +35,26 @@ form {
     padding: 40px 35px;
     border-radius: 20px;
 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 
-    border-top: 6px solid #f58220;
+    border-top: 6px solid #ff8c00;
 }
 
-/* Título */
+/* Área do título */
 .area-titulo {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .area-titulo h1 {
     color: #003b75;
-    font-size: 32px;
-    font-weight: bold;
+    font-size: 28px;
+    margin-bottom: 10px;
 }
 
-.area-titulo h1::after {
-    content: "";
-    display: block;
-
-    width: 100%;
-    height: 5px;
-
-    margin-top: 15px;
-
-    background: linear-gradient(
-        to right,
-        #f58220 50%,
-        #003b75 50%
-    );
-
-    border-radius: 10px;
+.area-titulo p {
+    color: #666666;
+    font-size: 14px;
 }
 
 /* Campos */
@@ -69,69 +62,57 @@ form {
     margin-bottom: 20px;
 }
 
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    color: #003b75;
+    font-weight: bold;
+}
+
 .campo input {
     width: 100%;
-    height: 55px;
+    padding: 12px 15px;
 
-    padding: 0 18px;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
 
     font-size: 16px;
-    color: #003b75;
-
-    background-color: #f8f9fc;
-
-    border: 1px solid #c5cbd5;
-    border-radius: 12px;
-
     outline: none;
 
     transition: 0.3s;
 }
 
-/* Efeito ao clicar */
 .campo input:focus {
-    border-color: #f58220;
-
-    box-shadow: 0 0 8px rgba(245, 130, 32, 0.4);
-
-    background-color: #ffffff;
+    border-color: #003b75;
+    box-shadow: 0 0 5px rgba(0, 59, 117, 0.3);
 }
 
-/* Placeholder */
-.campo input::placeholder {
-    color: #7b879b;
-}
-
-/* Botão */
+/* Área do botão */
 .area-botao {
-    margin-top: 30px;
+    margin-top: 25px;
 }
 
 .area-botao button {
     width: 100%;
-    height: 58px;
+    padding: 14px;
 
     background-color: #003b75;
     color: #ffffff;
 
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
 
-    font-size: 20px;
+    font-size: 16px;
     font-weight: bold;
 
     cursor: pointer;
-
     transition: 0.3s;
 }
 
-/* Hover do botão */
+/* Efeito do botão */
 .area-botao button:hover {
-    background-color: #f58220;
-
+    background-color: #ff8c00;
     transform: translateY(-2px);
-
-    box-shadow: 0 5px 15px rgba(245, 130, 32, 0.3);
 }
 
 /* Responsividade */
@@ -145,6 +126,6 @@ form {
     }
 
     .area-titulo h1 {
-        font-size: 26px;
+        font-size: 24px;
     }
 }
