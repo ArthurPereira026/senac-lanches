@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,13 +10,14 @@
   <link rel="stylesheet" href="src/css/style.css" />
 </head>
 <body>
+
   <header class="header">
     <div class="container header-content">
       <div class="logo">
         <img class="logo-icon" src="src/img/logosenaclanchonete.png" alt="Logo">
         <div>
           <h1>Lanchonete Senac</h1>
-          <p>Aqui você consegue ver o cardápio, reservar seu pedido e pagar pelo site o seu pedido! </p>
+          <p>Aqui você consegue ver o cardápio, reservar seu pedido e pagar pelo site o seu pedido!</p>
         </div>
       </div>
 
@@ -29,23 +31,18 @@
   <main class="container">
 
     <section class="controles">
-
       <div class="campo-busca">
-    
         <button type="button" id="btn-buscar">
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
-    
+
         <input
           type="text"
           id="input-busca"
           placeholder="Buscar lanche, bebida ou sobremesa..."
           autocomplete="off"
         />
-    
       </div>
-        
-    </section>
 
       <div class="filtros" id="container-filtros">
         <button class="btn-filtro ativo" data-categoria="todos">Todos</button>
@@ -56,6 +53,12 @@
     </section>
 
     <section id="grid-produtos" class="grid-produtos"></section>
+
+    <section class="secao-favoritos">
+      <h2><i class="fa-solid fa-heart"></i> Meus produtos favoritos</h2>
+      <div id="lista-favoritos"></div>
+    </section>
+
   </main>
 
   <div id="overlay-carrinho" class="overlay oculto"></div>
@@ -75,9 +78,33 @@
 
     <div class="drawer-footer">
 
-      <div class="resumo-total">
-        <span>Total:</span>
-        <strong id="valor-total">R$ 0,00</strong>
+      <div class="horario-retirada">
+        <h3><i class="fa-regular fa-clock"></i> Horário de retirada</h3>
+
+        <label for="horario-retirada">Escolha o horário:</label>
+        <select id="horario-retirada" name="horario-retirada">
+          <option value="">Selecione um horário</option>
+          <option value="10:00">10:00</option>
+          <option value="10:30">10:30</option>
+          <option value="11:00">11:00</option>
+          <option value="11:30">11:30</option>
+          <option value="12:00">12:00</option>
+          <option value="12:30">12:30</option>
+          <option value="13:00">13:00</option>
+        </select>
+      </div>
+
+      <div class="resumo-pedido">
+        <h3><i class="fa-solid fa-receipt"></i> Resumo do pedido</h3>
+
+        <div id="resumo-itens"></div>
+
+        <div class="resumo-total">
+          <span>Total:</span>
+          <strong id="valor-total">R$ 0,00</strong>
+        </div>
+
+        <p id="resumo-modalidade">Modalidade: Não selecionada</p>
       </div>
 
       <div class="formas-pagamento">
@@ -93,6 +120,7 @@
               diretamente na lanchonete.
             </p>
           </div>
+
           <button
             type="button"
             id="btn-pagar-pix"
@@ -111,6 +139,7 @@
               na hora de retirar seu pedido na lanchonete.
             </p>
           </div>
+
           <button
             type="button"
             id="btn-reservar"
@@ -124,8 +153,27 @@
     </div>
   </aside>
 
+  <div id="confirmacao-reserva" class="confirmacao-reserva oculto">
+
+    <div class="conteudo-confirmacao">
+      <i class="fa-solid fa-circle-check"></i>
+
+      <h2>Pedido reservado com sucesso!</h2>
+
+      <p>Confira os detalhes da sua reserva:</p>
+
+      <div id="detalhes-confirmacao"></div>
+
+      <button type="button" id="btn-fechar-confirmacao">
+        Fechar
+      </button>
+    </div>
+
+  </div>
+
   <div id="toast" class="toast oculto"></div>
 
   <script src="script.js"></script>
+
 </body>
 </html>
