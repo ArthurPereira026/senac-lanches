@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -23,5 +24,219 @@
 
 
     
+=======
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanchonete Senac-DF - Cardápio Digital</title>
+  <link rel="shortcut icon" href="img/logosenaclanchonete.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <img class="logo-icon" src="src/img/logosenaclanchonete.png" alt="Logo">
+        <div>
+          <h1>Lanchonete Senac</h1>
+          <p>Aqui você consegue ver o cardápio, reservar seu pedido e pagar pelo site o seu pedido!</p>
+        </div>
+      </div>
+
+      <button id="btn-abrir-carrinho" class="btn-carrinho" aria-label="Abrir carrinho">
+        <i class="fa-solid fa-cart-shopping"></i> Meu carrinho
+        <span id="badge-carrinho" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner">
+    <img class="banner" src="src/img/bannerlanchonete.png" alt="Banner da Lanchonete Senac">
+</div>
+
+  <main class="container">
+
+    <section class="controles">
+      <div class="campo-busca">
+        <button type="button" id="btn-buscar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <input
+          type="text"
+          id="input-busca"
+          placeholder="O que deseja hoje?"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filtros" id="container-filtros">
+        <button class="btn-filtro ativo" data-categoria="todos">Todos</button>
+        <button class="btn-filtro" data-categoria="lanches">Lanches</button>
+        <button class="btn-filtro" data-categoria="bebidas">Bebidas</button>
+        <button class="btn-filtro" data-categoria="doce">Sobremesas</button>
+      </div>
+    </section>
+
+    <section id="grid-produtos" class="grid-produtos"></section>
+
+    <section class="secao-favoritos">
+      <h2><i class="fa-solid fa-heart"></i> Meus produtos favoritos</h2>
+      <div id="lista-favoritos"></div>
+    </section>
+
+  </main>
+
+  <div id="overlay-carrinho" class="overlay oculto"></div>
+
+  <aside id="drawer-carrinho" class="drawer" aria-hidden="false">
+
+    <div class="drawer-header">
+      <h2>Seu Pedido</h2>
+      <button
+        id="btn-fechar-carrinho"
+        class="btn-fechar"
+        aria-label="Fechar carrinho"
+      >&times;</button>
+    </div>
+
+    <div id="lista-carrinho" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+
+      <div class="horario-retirada">
+        <h3><i class="fa-regular fa-clock"></i> Horário de retirada</h3>
+
+        <label for="horario-retirada">Escolha o horário:</label>
+        <select id="horario-retirada" name="horario-retirada">
+          <option value="">Selecione um horário</option>
+          <option value="10:00">10:00</option>
+          <option value="10:30">10:30</option>
+          <option value="12:00">12:00</option>
+          <option value="12:30">12:30</option>
+          <option value="14:00">14:00</option>
+          <option value="14:30">14:30</option>
+          <option value="16:00">16:00</option>
+          <option value="16:30">16:30</option>
+          <option value="18:00">18:00</option>
+          <option value="18:30">18:30</option>
+          <option value="20:00">20:00</option>
+          <option value="20:30">20:30</option>  
+        </select>
+      </div>
+
+      <div class="resumo-pedido">
+        <h3><i class="fa-solid fa-receipt"></i> Resumo do pedido</h3>
+
+        <div id="resumo-itens"></div>
+
+        <div class="resumo-total">
+          <span>Total:</span>
+          <strong id="valor-total">R$ 0,00</strong>
+        </div>
+
+        <p id="resumo-modalidade">Modalidade: Não selecionada</p>
+      </div>
+
+      <div class="formas-pagamento">
+
+        <h3>Como deseja finalizar seu pedido?</h3>
+
+        <div class="opcao-pagamento">
+          <i class="fa-brands fa-pix"></i>
+          <div>
+            <h4>Pagar com Pix</h4>
+            <p>
+              Faça o pagamento pelo site e retire seu pedido
+              diretamente na lanchonete.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="btn-pagar-pix"
+            class="btn-finalizar"
+          >
+            Pagar com Pix
+          </button>
+        </div>
+
+        <div class="opcao-pagamento">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div>
+            <h4>Reservar meu lanche</h4>
+            <p>
+              Faça sua reserva pelo site e pague somente
+              na hora de retirar seu pedido na lanchonete.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="btn-reservar"
+            class="btn-finalizar"
+          >
+            Reservar e pagar na retirada
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </aside>
+
+  <div id="confirmacao-reserva" class="confirmacao-reserva oculto">
+
+    <div class="conteudo-confirmacao">
+      <i class="fa-solid fa-circle-check"></i>
+
+      <h2>Pedido reservado com sucesso!</h2>
+
+      <p>Confira os detalhes da sua reserva:</p>
+
+      <div id="detalhes-confirmacao"></div>
+
+      <button type="button" id="btn-fechar-confirmacao">
+        Fechar
+      </button>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+
+  <script src="src/js/script.js"></script>
+
+<footer class="rodape">
+  <div class="rodape-container">
+
+    <div class="rodape-coluna">
+      <h2>Lanchonete Senac</h2>
+      <p>
+        Seus lanches favoritos com praticidade e facilidade!
+      </p>
+    </div>
+
+    <div class="rodape-coluna">
+      <h3>Integrantes da equipe</h3>
+      <ul>
+        <li>Evilyn Gabrielly</li>
+        <li>Arthur Pereira</li>
+        <li>Rafael Lisboa</li>
+      </ul>
+    </div>
+   
+  <div class="rodape-final">
+    <p>
+      &copy; 2026 Lanchonete Senac-DF.
+      Todos os direitos reservados.
+    </p>
+    <p>Projeto acadêmico desenvolvido pela equipe.</p>
+  </div>
+</footer>
+
+>>>>>>> d6615ae78198b1670b41985c70275d7c0744bec1
 </body>
 </html>

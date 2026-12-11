@@ -36,14 +36,23 @@ formCadastro.addEventListener("submit", (e) => {
 
     if (senha !== confirmaSenha.value){
         return erro("As senhas não são iguais!")
+<<<<<<< HEAD
     };
 
     const novoUsuario = {
+=======
+    }else{
+        const novoUsuario = {
+>>>>>>> d6615ae78198b1670b41985c70275d7c0744bec1
         id: Date.now(),
         usuario: usuario,
         email: email,
         senha: senha,
+<<<<<<< HEAD
         criado: new Date.toISOString()
+=======
+        criadoEm: new Date().toISOString()
+>>>>>>> d6615ae78198b1670b41985c70275d7c0744bec1
     }
 
     BD_USUARIOS.push(novoUsuario);
@@ -59,8 +68,19 @@ formCadastro.addEventListener("submit", (e) => {
         contador++
         if (contador === 3) {
             clearInterval(tempoRed)
+<<<<<<< HEAD
             window.location.href = "login.html"
         }
     }, 500)
 
+=======
+            window.location.href = "src/pages/login.html"
+        }
+    }, 500)
+
+    };
+
+    
+
+>>>>>>> d6615ae78198b1670b41985c70275d7c0744bec1
 })
