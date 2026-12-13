@@ -12,8 +12,6 @@ const keySessao = "usuarioLogado";
 function carregarUsuarios() {
     return JSON.parse(localStorage.getItem(keyBanco)) || []
 };
-<<<<<<< HEAD
-=======
 
 // Preenche o login salvo (só o login, nunca a senha)
 window.addEventListener("DOMContentLoaded", () => {
@@ -69,4 +67,3 @@ formLogin.addEventListener("submit", (e) => {
         }
     }, 500)
 })
->>>>>>> d6615ae78198b1670b41985c70275d7c0744bec1
