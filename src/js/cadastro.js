@@ -58,7 +58,7 @@ formCadastro.addEventListener("submit", (e) => {
         contador++
         if (contador === 3) {
             clearInterval(tempoRed)
-            window.location.href = "src/pages/login.html"
+            window.location.href = "../../index.html"
         }
     }, 500)
 

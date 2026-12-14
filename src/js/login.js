@@ -63,7 +63,7 @@ formLogin.addEventListener("submit", (e) => {
         contador++
         if (contador === 3) {
             clearInterval(tempoRed)
-            window.location.href = "index.html"
+            window.location.href = "src/pages/home.html"
         }
     }, 500)
 })
