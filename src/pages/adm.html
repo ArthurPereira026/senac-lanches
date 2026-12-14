@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração - Lanchonete Senac</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="src/css/adm.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO ADMINISTRATIVO -->
+
+    <header class="header-admin">
+
+        <div class="logo-admin">
+            <h1>Lanchonete Senac</h1>
+            <p>Painel Administrativo</p>
+        </div>
+
+        <!-- MENU HAMBÚRGUER -->
+
+        <details class="menu-admin">
+
+            <summary aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </summary>
+
+            <nav>
+                <ul>
+
+                    <li>
+                        <a href="#inicio">
+                            <i class="fa-solid fa-house"></i>
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#pedidos">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            Gerenciar Pedidos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#produtos">
+                            <i class="fa-solid fa-utensils"></i>
+                            Gerenciar Produtos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Sair
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </details>
+
+    </header>
+
+
+    <main>
+
+        <!--TELA INICIAL / BOAS-VINDAS -->
+
+        <section id="inicio" class="boas-vindas">
+
+            <p>PAINEL DO ADMINISTRADOR</p>
+
+            <h2>Bem-vindo(a)!</h2>
+
+            <h3>É um prazer ter você por aqui.</h3>
+
+            <p>
+                Gerencie os pedidos e produtos da
+                Lanchonete Senac de maneira simples
+                e organizada.
+            </p>
+
+            <h3>O que deseja fazer hoje?</h3>
+
+            <!-- ATALHOS -->
+
+            <div class="atalhos-admin">
+
+                <a href="#pedidos">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <h4>Gerenciar Pedidos</h4>
+
+                    <p>
+                        Visualize e atualize os pedidos
+                        recebidos pela lanchonete.
+                    </p>
+
+                </a>
+
+                <a href="#produtos">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    <h4>Gerenciar Produtos</h4>
+
+                    <p>
+                        Cadastre, edite e controle
+                        a disponibilidade dos produtos.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!--GERENCIAMENTO DE PEDIDOS-->
+
+        <section id="pedidos">
+
+            <h2>Gerenciamento de Pedidos</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        
+                        <th>Cliente</th>
+                        <th>Produtos</th>
+                        <th>Horário de Retirada</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                       
+                        <td>Maria</td>
+                        <td>1 pão pizza, 1 Suco</td>
+                        <td>10:30</td>
+
+                        <td>
+                            <select>
+                                <option>Pendente</option>
+                                <option>Em preparo</option>
+                                <option>Pronto</option>
+                                <option>Entregue</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!--GERENCIAMENTO DE PRODUTOS-->
+
+        <section id="produtos">
+
+            <h2>Gerenciamento de Produtos</h2>
+
+
+            <!-- CADASTRAR PRODUTO -->
+
+            <h3>Cadastrar Produto</h3>
+
+            <form>
+
+                <label for="nome-produto">
+                    Nome do produto:
+                </label>
+
+                <input
+                    type="text"
+                    id="nome-produto"
+                    name="nome-produto"
+                    placeholder="Digite o nome do produto"
+                >
+
+                <br><br>
+
+                <label for="preco-produto">
+                    Preço:
+                </label>
+
+                <input
+                    type="number"
+                    id="preco-produto"
+                    name="preco-produto"
+                    placeholder="0,00"
+                    step="0.01"
+                >
+
+                <br><br>
+
+                <label for="descricao-produto">
+                    Descrição:
+                </label>
+
+                <textarea
+                    id="descricao-produto"
+                    name="descricao-produto"
+                    placeholder="Descreva o produto"
+                ></textarea>
+
+                <br><br>
+
+                <label for="categoria-produto">
+                    Categoria:
+                </label>
+
+                <select
+                    id="categoria-produto"
+                    name="categoria-produto"
+                >
+                    <option value="">
+                        Selecione uma categoria
+                    </option>
+
+                    <option value="lanches">Lanches</option>
+                    <option value="bebidas">Bebidas</option>
+                    <option value="doce">Doces</option>
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">
+                    Cadastrar Produto
+                </button>
+
+            </form>
+
+
+            <!-- PRODUTOS CADASTRADOS -->
+
+            <h3>Produtos Cadastrados</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Preço</th>
+                        <th>Disponibilidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Brownie</td>
+
+                        <td>R$ 6,00</td>
+
+                        <td>
+                            <select>
+                                <option>Disponível</option>
+                                <option>Indisponível</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <button type="button">
+                                Editar
+                            </button>
+
+                            <button type="button">
+                                Excluir
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    
+</body>
+
+</html>
