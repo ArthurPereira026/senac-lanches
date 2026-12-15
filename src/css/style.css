@@ -80,6 +80,32 @@ button { font-family: inherit; cursor: pointer; border: none; }
 }
 .btn-carrinho:hover { background: var(--azul-escuro); transform: translateY(-1px); }
 
+/* ---------- Ações do header (perfil + carrinho) ---------- */
+.header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-perfil {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--azul);
+  border: 2px solid var(--azul);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-perfil:hover {
+  background: var(--azul);
+  color: var(--branco);
+  transform: translateY(-1px);
+}
+
 .badge {
   background: var(--laranja);
   color: var(--branco);
@@ -500,6 +526,8 @@ main.container { padding: 32px 0 56px; }
   .logo p { display: none; }
   .logo h1 { font-size: 1.35rem; }
   .logo-icon { width: 44px; }
+  .header-acoes { gap: 8px; }
+  .btn-perfil { width: 42px; height: 42px; }
   .btn-carrinho { padding: 12px 16px; }
   img.banner { max-height: 220px; }
   .grid-produtos { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }

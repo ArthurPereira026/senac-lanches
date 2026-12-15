@@ -13,21 +13,43 @@
 <body>
 
   <header class="header">
-    <div class="container header-content">
-      <div class="logo">
-        <img class="logo-icon" src="../img/logosenaclanchonete.png" alt="Logo">
-        <div>
-          <h1>Lanchonete Senac</h1>
-          <p>Aqui você consegue ver o cardápio, reservar seu pedido e pagar pelo site o seu pedido!</p>
-        </div>
-      </div>
+  <div class="container header-content">
 
-      <button id="btn-abrir-carrinho" class="btn-carrinho" aria-label="Abrir carrinho">
-        <i class="fa-solid fa-cart-shopping"></i> Meu carrinho
-        <span id="badge-carrinho" class="badge">0</span>
-      </button>
+    <div class="logo">
+      <img class="logo-icon" src="../img/logosenaclanchonete.png" alt="Logo">
+
+      <div>
+        <h1>Lanchonete Senac</h1>
+        <p>
+          Aqui você consegue ver o cardápio, reservar seu pedido
+          e pagar pelo site o seu pedido!
+        </p>
+      </div>
     </div>
-  </header>
+
+    <!-- Ações do cabeçalho -->
+    <div class="header-acoes">
+
+      <!-- Ícone de perfil -->
+      <a href="../../index.html" class="btn-perfil" title="Voltar ao início">
+        <i class="fa-solid fa-user"></i>
+      </a>
+
+      <!-- Carrinho -->
+      <button id="btn-abrir-carrinho" class="btn-carrinho"
+        aria-label="Abrir carrinho">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+        Meu carrinho
+
+        <span id="badge-carrinho" class="badge">0</span>
+
+      </button>
+
+    </div>
+
+  </div>
+</header>
 
   <div class="banner">
     <img class="banner" src="../img/bannerlanchonete.png" alt="Banner da Lanchonete Senac">

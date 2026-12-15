@@ -2,8 +2,9 @@ const formLogin = document.querySelector("#area-login");
 const inputUsuario = document.querySelector("#email-usuario");
 const inputSenha = document.querySelector("#senha");
 const lembrar = document.querySelector("#lembrar");
-const botao =  document.querySelector("#botao");
 const avisoLog = document.querySelector("#aviso-log");
+const botaoMostrarSenha = document.querySelector("#mostrarSenha");
+const iconeSenha = botaoMostrarSenha.querySelector("i");
 
 const keyBanco = "bancoUsuarios";
 const keyLembrar = "lembrarUser";
@@ -30,6 +31,17 @@ window.addEventListener("DOMContentLoaded", () => {
         inputUsuario.value = lembrado
         lembrar.checked = true
     }
+})
+
+// Mostrar / ocultar senha
+botaoMostrarSenha.addEventListener("click", () => {
+    const estavaVisivel = inputSenha.type === "text"
+
+    inputSenha.type = estavaVisivel ? "password" : "text"
+
+    // Olho aberto = senha oculta | olho riscado = senha visível
+    iconeSenha.classList.toggle("fa-eye", estavaVisivel)
+    iconeSenha.classList.toggle("fa-eye-slash", !estavaVisivel)
 })
 
 formLogin.addEventListener("submit", (e) => {

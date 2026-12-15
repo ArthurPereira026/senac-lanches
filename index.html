@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="src/css/login.css">
     <script src="src/js/login.js" defer></script>
     <title>Login SenacLanches</title>
@@ -13,16 +14,30 @@
             <div class="area-titulo">
                 <h1>Login Lanches</h1>
             </div>
-        
+
             <div class="area-email campo">
                 <label for="email-usuario">Email ou Usuario: </label> <br>
                 <input type="text" id="email-usuario" placeholder="Digite seu email ou usuario" required autocomplete="off">
             </div> <br>
 
             <div class="area-senha campo">
-                <label for="senha">Senha:</label> <br>
-                <input type="password" id="senha" placeholder="Digite sua senha" required autocomplete="off"> 
-            </div> <br>
+                <label for="senha">Senha:</label>
+                <br>
+
+                <div class="senha-container">
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        required
+                        autocomplete="off">
+
+                    <button type="button" id="mostrarSenha" aria-label="Mostrar ou ocultar senha">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <br>
 
             <div class="area-lembrar-senha">
                 <input type="checkbox" name="lembrar" id="lembrar">
@@ -35,7 +50,7 @@
             <div class="area-botao">
                 <button class="botao">Acessar</button>
             </div>
-        
+
         </form>
     </main>
 

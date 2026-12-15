@@ -222,3 +222,35 @@ main {
         font-size: 26px;
     }
 }
+/* Campo de senha */
+.senha-container {
+    position: relative;
+    width: 100%;
+}
+
+.senha-container input {
+    width: 100%;
+    padding-right: 50px;
+}
+
+/* Ícone de olho */
+#mostrarSenha {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: transparent;
+    border: none;
+
+    color: #003b75;
+    font-size: 20px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efeito hover */
+#mostrarSenha:hover {
+    color: #f58220;
+}
