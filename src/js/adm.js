@@ -174,17 +174,18 @@ document.querySelector("#btn-sair").addEventListener("click", () => {
 
 // 10) PEDIDOS: lista o que a loja gravou e salva o status
 const tabelaPedidos = document.querySelector("#tabela-pedidos");
-const listaStatus = ["Pendente", "Em preparo", "Pronto", "Entregue"];
+const listaStatus = ["Pendente", "Em preparo", "Pronto"];
 
 function renderizarPedidos() {
   tabelaPedidos.innerHTML = "";
 
-  const pedidos = carregarPedidos();
+  // Pedido "Pronto" sai da gerência (continua salvo para o cliente ver)
+  const pedidos = carregarPedidos().filter((p) => p.status !== "Pronto");
 
   if (pedidos.length === 0) {
     const celula = tabelaPedidos.insertRow().insertCell();
     celula.colSpan = 4;
-    celula.textContent = "Nenhum pedido recebido ainda.";
+    celula.textContent = "Nenhum pedido em andamento.";
     return;
   }
 
@@ -208,8 +209,17 @@ tabelaPedidos.addEventListener("change", (e) => {
   const pedido = pedidos.find((p) => p.id === id);
   if (!pedido) return;
 
-  pedido.status = e.target.value;
+  const novoStatus = e.target.value;
+
+  if (novoStatus === "Pronto" &&
+      !confirm(`Marcar o pedido de ${pedido.cliente} como pronto? Ele sairá desta lista.`)) {
+    e.target.value = pedido.status; // desfez: volta ao status anterior
+    return;
+  }
+
+  pedido.status = novoStatus;
   salvarPedidos(pedidos);
+  renderizarPedidos(); // se ficou "Pronto", some da tabela
 });
 
 // Atualiza a lista se um novo pedido chegar com o painel aberto (outra aba)

@@ -231,6 +231,104 @@ function fecharCarrinho() {
   overlay.classList.add("oculto");
 }
 
+// ---------- Acompanhar pedidos ----------
+const ETAPAS = ["Pendente", "Em preparo", "Pronto"];
+const MENSAGENS_STATUS = {
+  "Pendente": "Recebemos seu pedido e ele está na fila.",
+  "Em preparo": "Estamos preparando o seu pedido.",
+  "Pronto": "Pronto! Retire na lanchonete."
+};
+const listaMeusPedidos = $("#lista-meus-pedidos");
+
+// Quem é o cliente: e-mail de quem está logado (ou "visitante")
+function donoAtual() {
+  try {
+    const sessao = JSON.parse(localStorage.getItem("usuarioLogado"));
+    return sessao ? sessao.email : "visitante";
+  } catch {
+    return "visitante";
+  }
+}
+
+const dispensados = () => carregar("pedidosDispensadosSenac"); // [id, id, ...]
+
+function criarCartaoPedido(pedido) {
+  const cartao = document.createElement("div");
+  cartao.className = "card-pedido" + (pedido.status === "Pronto" ? " pronto" : "");
+
+  const titulo = document.createElement("strong");
+  titulo.textContent = pedido.itens; // textContent: nada vira HTML
+  cartao.append(titulo);
+
+  const info = document.createElement("p");
+  info.className = "pedido-info";
+  info.textContent = `Retirada às ${pedido.horario} · ${moeda(pedido.total)} · ${pedido.modalidade}`;
+  cartao.append(info);
+
+  // Barra de etapas: Pendente → Em preparo → Pronto
+  const barra = document.createElement("div");
+  barra.className = "barra-etapas";
+  const etapaAtual = ETAPAS.indexOf(pedido.status);
+
+  ETAPAS.forEach((etapa, i) => {
+    const passo = document.createElement("span");
+    passo.className = "etapa" + (i <= etapaAtual ? " feita" : "");
+    passo.textContent = etapa;
+    barra.append(passo);
+  });
+  cartao.append(barra);
+
+  const mensagem = document.createElement("p");
+  mensagem.className = "pedido-mensagem";
+  mensagem.textContent = MENSAGENS_STATUS[pedido.status] || pedido.status;
+  cartao.append(mensagem);
+
+  // Pedido pronto pode ser tirado da lista pelo cliente
+  if (pedido.status === "Pronto") {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-add";
+    btn.textContent = "Já retirei";
+    btn.dataset.dispensar = pedido.id;
+    cartao.append(btn);
+  }
+
+  return cartao;
+}
+
+function renderizarMeusPedidos() {
+  const dono = donoAtual();
+  const ocultos = dispensados();
+
+  const meus = carregarPedidos()
+    .filter((p) => p.dono === dono && !ocultos.includes(p.id))
+    .reverse(); // mais recente primeiro
+
+  listaMeusPedidos.innerHTML = "";
+
+  if (meus.length === 0) {
+    listaMeusPedidos.textContent = "Você ainda não fez nenhum pedido.";
+    return;
+  }
+
+  meus.forEach((p) => listaMeusPedidos.append(criarCartaoPedido(p)));
+}
+
+listaMeusPedidos.addEventListener("click", (e) => {
+  const botao = e.target.closest("[data-dispensar]");
+  if (!botao) return;
+  localStorage.setItem(
+    "pedidosDispensadosSenac",
+    JSON.stringify([...dispensados(), Number(botao.dataset.dispensar)])
+  );
+  renderizarMeusPedidos();
+});
+
+// Atualiza na hora quando o adm muda o status (painel aberto em outra aba)
+window.addEventListener("storage", (e) => {
+  if (e.key === CHAVE_PEDIDOS) renderizarMeusPedidos();
+});
+
 // ---------- Pix e reserva ----------
 function validarPedido() {
   if (carrinho.length === 0) {
@@ -273,6 +371,7 @@ function registrarPedido(modalidade) {
   pedidos.push({
     id: Date.now(),
     cliente: sessao ? sessao.usuario : "Visitante",
+    dono: donoAtual(), // identifica de quem é o pedido, para o cliente acompanhar
     itens: carrinho.map((i) => `${i.quantidade}x ${buscarProduto(i.id).nome}`).join(", "),
     total: calcularTotal(),
     horario: selectHorario.value,
@@ -281,6 +380,7 @@ function registrarPedido(modalidade) {
   });
 
   salvarPedidos(pedidos);
+  renderizarMeusPedidos();
 }
 
 function limparPedido() {
@@ -385,3 +485,4 @@ drawer.setAttribute("aria-hidden", "true");
 renderizarProdutos();
 renderizarFavoritos();
 renderizarCarrinho();
+renderizarMeusPedidos();

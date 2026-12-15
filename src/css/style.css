@@ -253,6 +253,49 @@ main.container { padding: 32px 0 56px; }
 
 #lista-favoritos { display: flex; flex-wrap: wrap; gap: 12px; color: var(--cinza); }
 
+/* ---------- Acompanhar pedidos ---------- */
+.secao-pedidos { border-left-color: var(--azul); }
+.secao-pedidos h2 i { color: var(--laranja); }
+
+#lista-meus-pedidos { display: flex; flex-direction: column; gap: 14px; color: var(--cinza); }
+
+.card-pedido {
+  background: #fafbfe;
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--texto);
+  transition: border-color 0.3s;
+}
+.card-pedido.pronto { border-color: #2fa65a; background: #f1fbf5; }
+
+.card-pedido strong { display: block; color: var(--azul); font-size: 1rem; }
+.pedido-info { font-size: 0.85rem; color: var(--cinza); margin: 2px 0 12px; }
+
+.barra-etapas { display: flex; gap: 6px; margin-bottom: 10px; }
+
+.etapa {
+  flex: 1;
+  text-align: center;
+  padding: 7px 4px;
+  border-radius: 999px;
+  background: var(--borda);
+  color: var(--cinza);
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: background 0.3s, color 0.3s;
+}
+.etapa.feita { background: var(--laranja); color: var(--branco); }
+.card-pedido.pronto .etapa.feita { background: #2fa65a; }
+
+.pedido-mensagem { font-size: 0.92rem; font-weight: 700; color: var(--texto); }
+.card-pedido.pronto .pedido-mensagem { color: #1f7a42; }
+.card-pedido .btn-add { margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .etapa { font-size: 0.72rem; padding: 6px 2px; }
+}
+
 /* ---------- Carrinho (drawer) ---------- */
 .overlay {
   position: fixed;
