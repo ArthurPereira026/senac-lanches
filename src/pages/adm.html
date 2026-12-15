@@ -21,49 +21,49 @@
             <p>Painel Administrativo</p>
         </div>
 
-        <!-- MENU HAMBÚRGUER -->
+        <!-- SAIR + MENU HAMBÚRGUER -->
 
-        <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="acoes-header">
 
-        <a href="../../index.html" id="btn-sair" style="color: #fff; background: #FF8C00; padding: 10px 18px; border-radius: 10px; font-weight: bold; text-decoration: none;">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Sair
-        </a>
+            <a href="../../index.html" id="btn-sair" class="btn-sair" aria-label="Sair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="texto-sair">Sair</span>
+            </a>
 
-        <details class="menu-admin">
+            <details class="menu-admin">
 
-            <summary aria-label="Abrir menu">
-                <i class="fa-solid fa-bars"></i>
-            </summary>
+                <summary aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </summary>
 
-            <nav>
-                <ul>
+                <nav>
+                    <ul>
 
-                    <li>
-                        <a href="#inicio">
-                            <i class="fa-solid fa-house"></i>
-                            Início
-                        </a>
-                    </li>
+                        <li>
+                            <a href="#inicio">
+                                <i class="fa-solid fa-house"></i>
+                                Início
+                            </a>
+                        </li>
 
-                    <li>
-                        <a href="#pedidos">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                            Gerenciar Pedidos
-                        </a>
-                    </li>
+                        <li>
+                            <a href="#pedidos">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                Gerenciar Pedidos
+                            </a>
+                        </li>
 
-                    <li>
-                        <a href="#produtos">
-                            <i class="fa-solid fa-utensils"></i>
-                            Gerenciar Produtos
-                        </a>
-                    </li>
+                        <li>
+                            <a href="#produtos">
+                                <i class="fa-solid fa-utensils"></i>
+                                Gerenciar Produtos
+                            </a>
+                        </li>
 
-                </ul>
-            </nav>
+                    </ul>
+                </nav>
 
-        </details>
+            </details>
 
         </div>
 
@@ -135,7 +135,6 @@
 
                 <thead>
                     <tr>
-                        
                         <th>Cliente</th>
                         <th>Produtos</th>
                         <th>Horário de Retirada</th>
@@ -186,6 +185,7 @@
                     name="preco-produto"
                     placeholder="0,00"
                     step="0.01"
+                    inputmode="decimal"
                 >
 
                 <br><br>
@@ -249,7 +249,7 @@
             </table>
         </section>
     </main>
-    
+
 </body>
 
 </html>

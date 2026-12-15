@@ -20,6 +20,13 @@
     --verde: #198754;
     --vermelho: #DC3545;
     --sombra: 0 4px 18px rgba(0, 43, 89, 0.08);
+    --altura-header: 85px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--altura-header) + 15px);
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -27,6 +34,11 @@ body {
     background-color: var(--cinza-fundo);
     color: #202124;
     line-height: 1.5;
+    overflow-x: hidden;
+}
+
+img, svg {
+    max-width: 100%;
 }
 
 /* CABEÇALHO */
@@ -38,11 +50,12 @@ body {
         var(--azul)
     );
     color: var(--branco);
-    min-height: 85px;
+    min-height: var(--altura-header);
     padding: 15px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -50,15 +63,44 @@ body {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
+.logo-admin {
+    min-width: 0;
+}
+
 .logo-admin h1 {
     font-size: 25px;
     font-weight: 800;
-    letter-spacing: 0.3px;  
+    letter-spacing: 0.3px;
 }
 
 .logo-admin p {
     font-size: 14px;
     color: #D9E7F8;
+}
+
+.acoes-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.btn-sair {
+    color: var(--branco);
+    background: var(--laranja);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.btn-sair:hover {
+    background: var(--laranja-hover);
 }
 
 /* MENU Hamburguer */
@@ -93,10 +135,12 @@ body {
 
 .menu-admin nav {
     position: fixed;
-    top: 85px;
+    top: var(--altura-header);
     left: 0;
     width: 245px;
-    height: calc(100vh - 85px);
+    max-width: 85vw;
+    height: calc(100vh - var(--altura-header));
+    height: calc(100dvh - var(--altura-header));
     background: var(--azul-sidebar);
     padding: 25px 15px;
     box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15);
@@ -175,6 +219,7 @@ main {
     content: "";
     display: block;
     width: 190px;
+    max-width: 100%;
     height: 3px;
     background-color: var(--laranja);
     margin-top: 8px;
@@ -182,7 +227,7 @@ main {
 
 .boas-vindas h2 {
     color: var(--azul-escuro);
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(28px, 4vw, 48px);
     font-weight: 800;
     margin-bottom: 8px;
 }
@@ -420,6 +465,25 @@ select:focus {
     transform: translateY(-2px);
     box-shadow: 0 5px 12px rgba(255, 140, 0, 0.2);
 }
+
+/* Botão cancelar (modo edição) */
+
+#produtos form #btn-cancelar {
+    background-color: #6B7280;
+    margin-left: 8px;
+}
+
+#produtos form #btn-cancelar:hover {
+    background-color: #4B5563;
+    box-shadow: none;
+}
+
+#aviso-adm {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
 /*   BOTÕES DE EDITAR E EXCLUIR */
 
 #produtos table button {
@@ -450,7 +514,27 @@ select:focus {
     background-color: #B02A37;
 }
 
-/* RESPONSIVIDADE - TABLETS */
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+/* Telas muito grandes */
+
+@media (min-width: 1600px) {
+    main {
+        max-width: 1600px;
+    }
+}
+
+/* Notebooks / tablets na horizontal */
+
+@media (max-width: 1200px) {
+    .atalhos-admin {
+        max-width: 100%;
+    }
+}
+
+/* TABLETS */
 
 @media (max-width: 1024px) {
     main {
@@ -459,10 +543,6 @@ select:focus {
 
     .boas-vindas {
         padding: 25px;
-    }
-
-    .atalhos-admin {
-        max-width: 100%;
     }
 
     #pedidos,
@@ -475,12 +555,15 @@ select:focus {
     }
 }
 
-/*  RESPONSIVIDADE - CELULARE */
+/* CELULARES */
 
 @media (max-width: 768px) {
+    :root {
+        --altura-header: 75px;
+    }
+
     .header-admin {
         padding: 12px 18px;
-        min-height: 75px;
     }
 
     .logo-admin h1 {
@@ -491,10 +574,9 @@ select:focus {
         font-size: 12px;
     }
 
-    .menu-admin nav {
-        top: 75px;
-        width: 240px;
-        height: calc(100vh - 75px);
+    .btn-sair {
+        padding: 9px 14px;
+        font-size: 14px;
     }
 
     main {
@@ -533,6 +615,7 @@ select:focus {
     #produtos {
         padding: 18px;
         border-radius: 12px;
+        overflow-x: visible;
     }
 
     #pedidos h2,
@@ -549,17 +632,130 @@ select:focus {
     #produtos h3 {
         font-size: 18px;
     }
+
+    /* ---- TABELAS VIRAM CARDS NO CELULAR ---- */
+
+    table,
+    #pedidos table,
+    #produtos table {
+        min-width: 0;
+        border: none;
+        background: transparent;
+    }
+
+    table thead {
+        display: none;
+    }
+
+    table,
+    table tbody,
+    table tr,
+    table td {
+        display: block;
+        width: 100%;
+    }
+
+    table tr {
+        background-color: var(--branco);
+        border: 1px solid var(--cinza-borda);
+        border-radius: 12px;
+        margin-bottom: 14px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 43, 89, 0.05);
+    }
+
+    table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 11px 14px;
+        border: none;
+        border-bottom: 1px solid var(--cinza-borda);
+        text-align: right;
+        word-break: break-word;
+    }
+
+    table td:last-child {
+        border-bottom: none;
+    }
+
+    /* Rótulos das colunas (ordem das colunas de cada tabela) */
+
+    table td::before {
+        font-weight: 800;
+        color: var(--azul-escuro);
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    #pedidos td:nth-child(1)::before { content: "Cliente"; }
+    #pedidos td:nth-child(2)::before { content: "Produtos"; }
+    #pedidos td:nth-child(3)::before { content: "Retirada"; }
+    #pedidos td:nth-child(4)::before { content: "Status"; }
+
+    #produtos td:nth-child(1)::before { content: "Produto"; }
+    #produtos td:nth-child(2)::before { content: "Preço"; }
+    #produtos td:nth-child(3)::before { content: "Disponibilidade"; }
+    #produtos td:nth-child(4)::before { content: "Ações"; }
+
+    /* Linha de "nenhum registro" (colspan) não leva rótulo */
+    table td[colspan]::before {
+        content: none;
+    }
+
+    table td[colspan] {
+        justify-content: center;
+        text-align: center;
+    }
+
+    table td select {
+        width: auto;
+        max-width: 60%;
+        min-width: 130px;
+    }
+
+    #produtos table td:last-child {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    #produtos table td:last-child::before {
+        margin-right: auto;
+    }
+
+    #produtos table button {
+        flex: 1 1 auto;
+        min-height: 40px;
+    }
 }
 
-/*RESPONSIVIDADE - CELULARES PEQUENOS*/
+/* CELULARES PEQUENOS */
 
 @media (max-width: 450px) {
     .header-admin {
         padding: 12px;
+        gap: 8px;
     }
 
     .logo-admin h1 {
         font-size: 17px;
+    }
+
+    .logo-admin p {
+        font-size: 11px;
+    }
+
+    /* só o ícone no botão Sair */
+    .btn-sair .texto-sair {
+        display: none;
+    }
+
+    .btn-sair {
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
     }
 
     .menu-admin summary {
@@ -578,5 +774,27 @@ select:focus {
 
     #produtos form button {
         width: 100%;
+    }
+
+    #produtos form #btn-cancelar {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    table td {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        text-align: left;
+    }
+
+    table td select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #produtos table td:last-child {
+        flex-direction: row;
+        align-items: center;
     }
 }
