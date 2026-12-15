@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administração - Lanchonete Senac</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <script src="../js/protege-adm.js"></script>
     <link rel="stylesheet" href="../css/adm.css">
+    <script src="../js/produtos.js" defer></script>
+    <script src="../js/adm.js" defer></script>
 </head>
 <body>
 
@@ -19,6 +22,13 @@
         </div>
 
         <!-- MENU HAMBÚRGUER -->
+
+        <div style="display: flex; align-items: center; gap: 12px;">
+
+        <a href="../../index.html" id="btn-sair" style="color: #fff; background: #FF8C00; padding: 10px 18px; border-radius: 10px; font-weight: bold; text-decoration: none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair
+        </a>
 
         <details class="menu-admin">
 
@@ -50,17 +60,12 @@
                         </a>
                     </li>
 
-                    <li>
-                        <a href="index.html">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            Sair
-                        </a>
-                    </li>
-
                 </ul>
             </nav>
 
         </details>
+
+        </div>
 
     </header>
 
@@ -172,9 +177,9 @@
 
             <!-- CADASTRAR PRODUTO -->
 
-            <h3>Cadastrar Produto</h3>
+            <h3 id="titulo-form">Cadastrar Produto</h3>
 
-            <form>
+            <form id="form-produto">
 
                 <label for="nome-produto">
                     Nome do produto:
@@ -235,9 +240,10 @@
 
                 <br><br>
 
-                <button type="submit">
-                    Cadastrar Produto
-                </button>
+                <button type="submit" id="btn-salvar">Cadastrar Produto</button>
+                <button type="button" id="btn-cancelar" hidden>Cancelar</button>
+
+                <p id="aviso-adm"></p>
 
             </form>
 
@@ -257,32 +263,7 @@
                     </tr>
                 </thead>
 
-                <tbody>
-
-                    <tr>
-
-                        <td>Brownie</td>
-
-                        <td>R$ 6,00</td>
-
-                        <td>
-                            <select>
-                                <option>Disponível</option>
-                                <option>Indisponível</option>
-                            </select>
-                        </td>
-
-                        <td>
-                            <button type="button">
-                                Editar
-                            </button>
-
-                            <button type="button">
-                                Excluir
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
+                <tbody id="tabela-produtos"></tbody>
             </table>
         </section>
     </main>

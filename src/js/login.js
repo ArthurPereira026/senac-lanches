@@ -13,6 +13,16 @@ function carregarUsuarios() {
     return JSON.parse(localStorage.getItem(keyBanco)) || []
 };
 
+// Cria a conta do administrador, se ela ainda não existir
+function criarAdm() {
+    const usuarios = carregarUsuarios()
+    if (usuarios.some((u) => u.email === "admin@adm.com")) return
+
+    usuarios.push({ id: Date.now(), usuario: "admin", email: "admin@adm.com", senha: "admin1234" })
+    localStorage.setItem(keyBanco, JSON.stringify(usuarios))
+}
+criarAdm()
+
 // Preenche o login salvo (só o login, nunca a senha)
 window.addEventListener("DOMContentLoaded", () => {
     const lembrado = localStorage.getItem(keyLembrar)
@@ -63,7 +73,9 @@ formLogin.addEventListener("submit", (e) => {
         contador++
         if (contador === 3) {
             clearInterval(tempoRed)
-            window.location.href = "src/pages/home.html"
+            // E-mail @adm.com vai para o painel; os outros, para a loja
+            const ehAdm = usuario.email.endsWith("@adm.com")
+            window.location.href = ehAdm ? "src/pages/adm.html" : "src/pages/home.html"
         }
     }, 500)
 })

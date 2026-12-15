@@ -20,6 +20,11 @@ formCadastro.addEventListener("submit", (e) => {
     const email = emailCad.value.trim().toLowerCase();
     const senha = senhaCad.value.trim();
 
+    // Ninguém cria conta de administrador pela tela de cadastro
+    if(email.endsWith("@adm.com")){
+        return erro("Não é permitido cadastrar e-mail @adm.com")
+    };
+
     const usuarioExiste = BD_USUARIOS.some((u) => u.usuario === usuario)
     if(usuarioExiste){
         return erro("Esse usuario ja existe, tente outro usuario")
