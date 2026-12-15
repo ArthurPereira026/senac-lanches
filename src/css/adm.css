@@ -322,3 +322,261 @@ tbody tr {
 tbody tr:hover {
     background-color: #F6F9FF;
 }
+
+/* SELECTS */
+
+select {
+    width: 100%;
+    max-width: 250px;
+    padding: 11px 12px;
+    background-color: var(--branco);
+    color: #222222;
+    border: 1px solid #C6D1E3;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+select:focus {
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.12);
+}
+
+/* FORMULÁRIO DE CADASTRO */
+#produtos h3 {
+    color: var(--azul-escuro);
+    font-size: 20px;
+    margin: 25px 0 18px;
+    padding-left: 12px;
+    border-left: 5px solid var(--laranja);
+}
+
+#produtos form {
+    background-color: #FAFBFD;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+#produtos form label {
+    display: inline-block;
+    color: #333333;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#produtos form input,
+#produtos form textarea,
+#produtos form select {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid #C6D1E3;
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: #222222;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+#produtos form input:focus,
+#produtos form textarea:focus,
+#produtos form select:focus {
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.12);
+}
+
+#produtos form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#produtos form input::placeholder,
+#produtos form textarea::placeholder {
+    color: #999999;
+}
+/* Botão cadastrar */
+
+#produtos form button {
+    background-color: var(--laranja);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#produtos form button:hover {
+    background-color: var(--laranja-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(255, 140, 0, 0.2);
+}
+/*   BOTÕES DE EDITAR E EXCLUIR */
+
+#produtos table button {
+    border: none;
+    padding: 10px 14px;
+    margin: 3px;
+    border-radius: 8px;
+    color: var(--branco);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#produtos table button:first-child {
+    background-color: var(--azul);
+}
+
+#produtos table button:first-child:hover {
+    background-color: var(--azul-escuro);
+}
+
+#produtos table button:last-child {
+    background-color: var(--vermelho);
+}
+
+#produtos table button:last-child:hover {
+    background-color: #B02A37;
+}
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 1024px) {
+    main {
+        width: 95%;
+    }
+
+    .boas-vindas {
+        padding: 25px;
+    }
+
+    .atalhos-admin {
+        max-width: 100%;
+    }
+
+    #pedidos,
+    #produtos {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+
+/*  RESPONSIVIDADE - CELULARE */
+
+@media (max-width: 768px) {
+    .header-admin {
+        padding: 12px 18px;
+        min-height: 75px;
+    }
+
+    .logo-admin h1 {
+        font-size: 20px;
+    }
+
+    .logo-admin p {
+        font-size: 12px;
+    }
+
+    .menu-admin nav {
+        top: 75px;
+        width: 240px;
+        height: calc(100vh - 75px);
+    }
+
+    main {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .boas-vindas {
+        padding: 22px;
+        border-radius: 12px;
+    }
+
+    .boas-vindas h2 {
+        font-size: 32px;
+    }
+
+    .boas-vindas h3 {
+        font-size: 18px;
+    }
+
+    .boas-vindas > p {
+        font-size: 14px;
+    }
+
+    .atalhos-admin {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .atalhos-admin a {
+        min-height: auto;
+        padding: 22px;
+    }
+
+    #pedidos,
+    #produtos {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    #pedidos h2,
+    #produtos h2 {
+        margin: -18px -18px 20px;
+        padding: 16px;
+        font-size: 19px;
+    }
+
+    #produtos form {
+        padding: 18px;
+    }
+
+    #produtos h3 {
+        font-size: 18px;
+    }
+}
+
+/*RESPONSIVIDADE - CELULARES PEQUENOS*/
+
+@media (max-width: 450px) {
+    .header-admin {
+        padding: 12px;
+    }
+
+    .logo-admin h1 {
+        font-size: 17px;
+    }
+
+    .menu-admin summary {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .boas-vindas h2 {
+        font-size: 28px;
+    }
+
+    .atalhos-admin a > i {
+        font-size: 28px;
+    }
+
+    #produtos form button {
+        width: 100%;
+    }
+}
