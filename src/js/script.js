@@ -1,18 +1,8 @@
 /* ===== Lanchonete Senac-DF — script.js ===== */
 
-// ---------- Produtos (troque nomes e preços aqui) ----------
+// ---------- Produtos (vêm do painel adm, via produtos.js) ----------
 // Para usar foto, adicione no produto: imagem: "src/img/nome-da-foto.png"
-const produtos = [
-  { id: 1, nome: "Empada de Frango", categoria: "lanches", preco: 7.0, emoji: "🥧", descricao: "Massa crocante com recheio cremoso de frango." },
-  { id: 2, nome: "Coxinha", categoria: "lanches", preco: 6.5, emoji: "🍗", descricao: "Coxinha de frango sequinha e saborosa." },
-  { id: 3, nome: "Hambúrguer", categoria: "lanches", preco: 14.0, emoji: "🍔", descricao: "Pão, carne, queijo, alface e tomate." },
-  { id: 4, nome: "Pão de Queijo", categoria: "lanches", preco: 4.5, emoji: "🧀", descricao: "Quentinho e macio por dentro." },
-  { id: 5, nome: "Refrigerante Lata", categoria: "bebidas", preco: 6.0, emoji: "🥤", descricao: "Lata 350 ml bem gelada." },
-  { id: 6, nome: "Suco Natural", categoria: "bebidas", preco: 7.5, emoji: "🧃", descricao: "Suco da fruta, 300 ml." },
-  { id: 7, nome: "Água Mineral", categoria: "bebidas", preco: 3.0, emoji: "💧", descricao: "Garrafa 500 ml." },
-  { id: 8, nome: "Brownie", categoria: "doce", preco: 8.0, emoji: "🍫", descricao: "Brownie de chocolate com casquinha." },
-  { id: 9, nome: "Bolo de Pote", categoria: "doce", preco: 9.0, emoji: "🍰", descricao: "Camadas de bolo e recheio cremoso." }
-];
+const produtos = carregarProdutos();
 
 // ---------- Elementos do HTML ----------
 const $ = (seletor) => document.querySelector(seletor);
@@ -57,6 +47,10 @@ let carrinho = carregar("carrinhoSenac");   // [{ id, quantidade }]
 let favoritos = carregar("favoritosSenac"); // [id, id, ...]
 let categoriaAtual = "todos";
 
+// Se o adm excluiu um produto, tira ele do carrinho e dos favoritos
+carrinho = carrinho.filter((i) => produtos.some((p) => p.id === i.id));
+favoritos = favoritos.filter((id) => produtos.some((p) => p.id === id));
+
 function salvar() {
   localStorage.setItem("carrinhoSenac", JSON.stringify(carrinho));
   localStorage.setItem("favoritosSenac", JSON.stringify(favoritos));
@@ -88,6 +82,7 @@ function renderizarProdutos() {
   const termo = normalizar(inputBusca.value);
 
   const lista = produtos.filter((p) => {
+    if (p.disponivel === false) return false; // adm marcou como indisponível
     // Com texto digitado, procura no cardápio inteiro
     if (termo) return normalizar(p.nome).includes(termo);
     return categoriaAtual === "todos" || p.categoria === categoriaAtual;
@@ -270,6 +265,24 @@ function abrirModal(titulo, texto, detalhes) {
   modal.classList.remove("oculto");
 }
 
+// Grava o pedido para o painel adm enxergar
+function registrarPedido(modalidade) {
+  const sessao = JSON.parse(localStorage.getItem("usuarioLogado"));
+  const pedidos = carregarPedidos();
+
+  pedidos.push({
+    id: Date.now(),
+    cliente: sessao ? sessao.usuario : "Visitante",
+    itens: carrinho.map((i) => `${i.quantidade}x ${buscarProduto(i.id).nome}`).join(", "),
+    total: calcularTotal(),
+    horario: selectHorario.value,
+    modalidade,
+    status: "Pendente"
+  });
+
+  salvarPedidos(pedidos);
+}
+
 function limparPedido() {
   carrinho = [];
   selectHorario.value = "";
@@ -308,6 +321,7 @@ function pagarComPix() {
       "Retire seu pedido na lanchonete no horário escolhido.",
       detalhesDoPedido("Pago com Pix (simulação)")
     );
+    registrarPedido("Pix");
     limparPedido();
   });
 }
@@ -321,6 +335,7 @@ function reservarLanche() {
     "Confira os detalhes da sua reserva:",
     detalhesDoPedido("Pagar na retirada")
   );
+  registrarPedido("Pagar na retirada");
   limparPedido();
 }
 

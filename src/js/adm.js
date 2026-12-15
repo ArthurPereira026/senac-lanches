@@ -1,4 +1,4 @@
-/* ===== adm.js — adicionar, editar e remover produtos ===== */
+/* ===== adm.js — produtos (adicionar, editar, remover) e pedidos ===== */
 
 // 1) Elementos do HTML
 const form = document.querySelector("#form-produto");
@@ -172,5 +172,51 @@ document.querySelector("#btn-sair").addEventListener("click", () => {
   localStorage.removeItem("usuarioLogado");
 });
 
-// 10) Início
+// 10) PEDIDOS: lista o que a loja gravou e salva o status
+const tabelaPedidos = document.querySelector("#tabela-pedidos");
+const listaStatus = ["Pendente", "Em preparo", "Pronto", "Entregue"];
+
+function renderizarPedidos() {
+  tabelaPedidos.innerHTML = "";
+
+  const pedidos = carregarPedidos();
+
+  if (pedidos.length === 0) {
+    const celula = tabelaPedidos.insertRow().insertCell();
+    celula.colSpan = 4;
+    celula.textContent = "Nenhum pedido recebido ainda.";
+    return;
+  }
+
+  pedidos.forEach((pedido) => {
+    const linha = tabelaPedidos.insertRow();
+    linha.insertCell().textContent = pedido.cliente;
+    linha.insertCell().textContent = pedido.itens;
+    linha.insertCell().textContent = pedido.horario;
+
+    const select = document.createElement("select");
+    select.dataset.id = pedido.id;
+    listaStatus.forEach((s) => select.add(new Option(s, s)));
+    select.value = pedido.status;
+    linha.insertCell().appendChild(select);
+  });
+}
+
+tabelaPedidos.addEventListener("change", (e) => {
+  const id = Number(e.target.dataset.id);
+  const pedidos = carregarPedidos();
+  const pedido = pedidos.find((p) => p.id === id);
+  if (!pedido) return;
+
+  pedido.status = e.target.value;
+  salvarPedidos(pedidos);
+});
+
+// Atualiza a lista se um novo pedido chegar com o painel aberto (outra aba)
+window.addEventListener("storage", (e) => {
+  if (e.key === CHAVE_PEDIDOS) renderizarPedidos();
+});
+
+// 11) Início
 renderizarTabela();
+renderizarPedidos();

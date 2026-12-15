@@ -1,7 +1,8 @@
 /* ===== produtos.js — usado pela loja (home.html) E pelo painel (adm.html) ===== */
 
-// Nome da "gaveta" do localStorage onde os produtos ficam guardados
+// Nome das "gavetas" do localStorage
 const CHAVE_PRODUTOS = "produtosSenac";
+const CHAVE_PEDIDOS = "pedidosSenac";
 
 // Lista inicial: só é usada enquanto o adm não salvou nada
 const PRODUTOS_PADRAO = [
@@ -28,4 +29,17 @@ function carregarProdutos() {
 // GRAVAR: o localStorage só guarda texto, por isso o JSON.stringify
 function salvarProdutos(lista) {
   localStorage.setItem(CHAVE_PRODUTOS, JSON.stringify(lista));
+}
+
+// ---------- Pedidos (a loja grava, o painel adm lê e atualiza o status) ----------
+function carregarPedidos() {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_PEDIDOS)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function salvarPedidos(lista) {
+  localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(lista));
 }
